@@ -1,0 +1,9 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Compound Interest",
+    "section": "",
+    "text": "A deposit of $100 that earns 5% per year is worth \\(V_t = 100 \\times 1.05^t\\) after \\(t\\) years. Figure 1 shows its value over 20 years.\n\n\n\n\n\n\n\n\nFigure 1: Value of a deposit of $100 that earns 5% per year.\n\n\n\n\n\nAfter 20 years the deposit is worth $265.33."
+  }
+]
