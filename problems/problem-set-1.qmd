@@ -1,0 +1,39 @@
+---
+title: "Problem Set 1"
+---
+
+{{< include ../_macros.qmd >}}
+
+```{python}
+#| include: false
+
+from finance import annuity_payment, pv, money
+```
+
+## Problem 1
+
+You will receive \$5,000 in four years. The interest rate is 7% per year. What is the present value of this amount?
+
+::: {.content-visible when-profile="solutions"}
+### Solution
+
+The present value is
+$$
+\PV = \frac{5000}{1.07^4} ,
+$$
+which is \$`{python} money(pv(5000, 0.07, 4))`.
+:::
+
+## Problem 2
+
+You borrow \$10,000 and repay it in 36 equal monthly payments. The interest rate is 0.75% per month. What is the monthly payment, and how much interest do you pay in total?
+
+::: {.content-visible when-profile="solutions"}
+### Solution
+
+The payment is
+$$
+C = \frac{0.0075 \times 10000}{1 - 1.0075^{-36}} ,
+$$
+which is \$`{python} money(annuity_payment(10000, 0.0075, 36))` per month. The 36 payments add up to \$`{python} money(36 * annuity_payment(10000, 0.0075, 36))`, so the interest is \$`{python} money(36 * annuity_payment(10000, 0.0075, 36) - 10000)`.
+:::

@@ -1,0 +1,55 @@
+---
+title: "The Time Value of Money"
+subtitle: "Finance 101"
+format: revealjs
+---
+
+{{< include ../_macros.qmd >}}
+
+```{python}
+#| include: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+from finance import fv, pv, money
+```
+
+## The idea
+
+- A dollar today can be deposited and earn interest.
+- A dollar today is therefore worth more than a dollar in a year.
+- Amounts at different dates cannot be compared as they stand.
+
+## Compounding
+
+A deposit of $C$ at the rate $r$ per year is worth, after $N$ years,
+$$
+\FV = C (1 + r)^N .
+$$
+
+\$100 at 5% is worth \$`{python} money(fv(100, 0.05, 20))` after 20 years.
+
+## Interest on interest
+
+```{python}
+#| echo: false
+#| fig-alt: "Two lines that start at 100. The line with interest on interest curves upward and reaches about 265 after 20 years. The line without it is straight and reaches 200."
+
+years = np.arange(0, 21)
+
+plt.plot(years, fv(100, 0.05, years), label="With interest on interest")
+plt.plot(years, 100 + 5 * years, linestyle="--", label="Without")
+plt.xlabel("Years")
+plt.ylabel("Value")
+plt.legend()
+plt.show()
+```
+
+## Discounting
+
+The present value of $C$ received in $N$ years is
+$$
+\PV = \frac{C}{(1 + r)^N} .
+$$
+
+\$1,000 in three years at 10% is worth \$`{python} money(pv(1000, 0.10, 3))` today.

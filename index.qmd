@@ -1,26 +1,16 @@
 ---
-title: "Compound Interest"
+title: "Finance 101"
+format: html
 ---
 
-A deposit of \$100 that earns 5% per year is worth $V_t = 100 \times 1.05^t$
-after $t$ years. @fig-growth shows its value over 20 years.
+These are notes for a first course in finance. They start with the idea the rest of the course is built on: a dollar today is worth more than a dollar in the future.
 
-```{python}
-#| echo: false
-#| label: fig-growth
-#| fig-cap: "Value of a deposit of $100 that earns 5% per year."
-#| fig-alt: "A curve that rises from 100 today to about 265 after 20 years."
+The notes have three chapters.
 
-import numpy as np
-import matplotlib.pyplot as plt
+1. [The Time Value of Money](notes/time-value.qmd) moves one cash flow forward and backward in time.
+2. [Discounting Cash Flows](notes/cash-flows.qmd) values several cash flows that arrive at different dates.
+3. [Perpetuities and Annuities](notes/annuities.qmd) gives formulas for equal payments, and uses them to find the payment on a loan.
 
-years = np.arange(0, 21)
-value = 100 * 1.05 ** years
+There is one [problem set](problems/problem-set-1.qmd) and one set of [slides](slides/time-value.qmd).
 
-plt.plot(years, value)
-plt.xlabel("Years")
-plt.ylabel("Value")
-plt.show()
-```
-
-After 20 years the deposit is worth \$`{python} f"{value[-1]:.2f}"`.
+The site is an example. Every page is a text file, built with [Quarto](https://quarto.org), and the files are in a [public repository](https://github.com/lorenzonaranjo/quarto-example). The essays in [My AI Experience](https://www.lorenzonaranjo.com/ai/) describe how it is made.

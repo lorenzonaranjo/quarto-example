@@ -1,0 +1,51 @@
+---
+title: "The Time Value of Money"
+---
+
+{{< include ../_macros.qmd >}}
+
+```{python}
+#| include: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+from finance import fv, pv, money
+```
+
+A dollar today is worth more than a dollar in a year, because a dollar today can be deposited in a bank and earn interest. Amounts of money at different dates are therefore not comparable as they stand. This chapter shows how to move an amount forward in time, which is called compounding, and backward in time, which is called discounting.
+
+## Compounding
+
+A deposit of $C$ that earns an interest rate $r$ per year is worth $C (1 + r)$ after one year. If the money stays in the account, the interest earns interest as well. After $N$ years the deposit is worth its future value,
+$$
+\FV = C (1 + r)^N .
+$$
+
+A deposit of \$100 that earns 5% per year is worth \$`{python} money(fv(100, 0.05, 20))` after 20 years. The deposit is \$100 of that amount. Interest on the deposit alone, \$5 per year for 20 years, is another \$100. The remaining \$`{python} money(fv(100, 0.05, 20) - 200)` is interest earned on interest. @fig-growth shows how this last part grows with time.
+
+```{python}
+#| echo: false
+#| label: fig-growth
+#| fig-cap: "Value of a deposit of $100 that earns 5% per year, with and without interest on interest."
+#| fig-alt: "Two lines that start at 100. The line with interest on interest curves upward and reaches about 265 after 20 years. The line without it is straight and reaches 200."
+
+years = np.arange(0, 21)
+
+plt.plot(years, fv(100, 0.05, years), label="With interest on interest")
+plt.plot(years, 100 + 5 * years, linestyle="--", label="Without")
+plt.xlabel("Years")
+plt.ylabel("Value")
+plt.legend()
+plt.show()
+```
+
+## Discounting
+
+Discounting answers the opposite question: what an amount to be received in the future is worth today. The present value of an amount $C$ received in $N$ years is the deposit that would grow to $C$ by then,
+$$
+\PV = \frac{C}{(1 + r)^N} .
+$$
+
+Suppose you will receive \$1,000 in three years and the interest rate is 10% per year. The present value is \$`{python} money(pv(1000, 0.10, 3))`. The check is to compound it: a deposit of \$`{python} money(pv(1000, 0.10, 3))` at 10% grows to \$`{python} money(fv(pv(1000, 0.10, 3), 0.10, 3))` in three years.
+
+The present value is smaller when the amount is further away or the interest rate is higher. In both cases a smaller deposit today is enough to reach the same amount.

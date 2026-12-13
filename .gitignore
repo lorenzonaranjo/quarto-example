@@ -1,4 +1,6 @@
 /.quarto/
-_site
+/_site/
+/_solutions/
+__pycache__/
 
 **/*.quarto_ipynb

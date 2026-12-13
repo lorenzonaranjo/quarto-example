@@ -1,8 +1,25 @@
 project:
   type: website
+  execute-dir: project
 
 website:
-  title: "My Notes"
+  title: "Finance 101"
+  sidebar:
+    contents:
+      - href: index.qmd
+        text: Home
+      - section: "Notes"
+        contents:
+          - notes/time-value.qmd
+          - notes/cash-flows.qmd
+          - notes/annuities.qmd
+      - section: "Problems"
+        contents:
+          - problems/problem-set-1.qmd
+      - section: "Slides"
+        contents:
+          - href: slides/time-value.qmd
+            text: "The Time Value of Money"
 
 format:
   html: default

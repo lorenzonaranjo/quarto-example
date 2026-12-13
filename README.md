@@ -1,12 +1,34 @@
 # quarto-example
 
-A website made of two text files and built with [Quarto](https://quarto.org).
+A small course website, Finance 101, made of text files and built with [Quarto](https://quarto.org). The built site is at <https://lorenzonaranjo.github.io/quarto-example/>.
 
-- `_quarto.yml` holds the settings: the folder is a website, and every page is built as a web page and as a PDF.
-- `index.qmd` is the page: a sentence with a formula, a figure drawn by Python code inside the file, and a number computed by that code.
+It is the example for the essays in [My AI Experience](https://www.lorenzonaranjo.com/ai/).
 
-The built site is at <https://lorenzonaranjo.github.io/quarto-example/>.
+## What is here
 
-To build it on your own computer, install Quarto, Python, `numpy`, `matplotlib` and `ipykernel`, then run `quarto render` in this folder.
+- `_quarto.yml` holds the settings: the title, the menu on the side, and the two outputs of every page, a web page and a PDF.
+- `index.qmd` is the home page.
+- `notes/` has three chapters. Each is one text file with the text, the formulas and the Python code that computes its numbers and draws its figures.
+- `problems/` has a problem set. Its solutions are written in the same file and appear only in a separate build.
+- `slides/` has one set of slides, also a text file.
+- `_macros.qmd` and `finance.py` are shared by every page: the first defines the notation, the second the formulas.
 
-This is the example from the essays in [My AI Experience](https://www.lorenzonaranjo.com/ai/).
+## Building it
+
+Install Quarto, Python, `numpy`, `matplotlib` and `ipykernel`. Then, in this folder:
+
+```bash
+quarto render
+```
+
+builds the site in `_site`, and
+
+```bash
+quarto render --profile solutions --to typst
+```
+
+builds the problem set with its solutions in `_solutions`, which is not part of the site.
+
+## The first version
+
+The site started as one page and two files. That version is kept under the tag [`one-page`](https://github.com/lorenzonaranjo/quarto-example/tree/one-page).

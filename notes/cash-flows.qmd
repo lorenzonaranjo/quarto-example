@@ -1,0 +1,46 @@
+---
+title: "Discounting Cash Flows"
+---
+
+{{< include ../_macros.qmd >}}
+
+```{python}
+#| include: false
+
+from finance import fv, pv, money
+
+r = 0.06
+flows = {1: 2000, 2: 3000, 3: 4000}
+values = {n: pv(c, r, n) for n, c in flows.items()}
+total = sum(values.values())
+```
+
+Most decisions in finance involve several cash flows that arrive at different dates. One rule governs them: amounts can be added only when they are at the same date. To value a stream of cash flows, each one is first moved to today, and the results are then added.
+
+## The present value of a stream
+
+Consider cash flows $C_1, C_2, \ldots, C_N$, where $C_n$ arrives $n$ years from today. The present value of the stream is the sum of the present values of its cash flows,
+$$
+\PV = \frac{C_1}{1 + r} + \frac{C_2}{(1 + r)^2} + \cdots + \frac{C_N}{(1 + r)^N} .
+$$
+
+## An example
+
+A relative offers to lend you money at the rate her savings account pays, 6% per year. You can repay \$2,000 in one year, \$3,000 in two years and \$4,000 in three years. The most she can lend you is the present value of these payments, computed in the table below.
+
+| Year | Payment | Present value |
+|:----:|--------:|--------------:|
+| 1 | \$2,000 | \$`{python} money(values[1])` |
+| 2 | \$3,000 | \$`{python} money(values[2])` |
+| 3 | \$4,000 | \$`{python} money(values[3])` |
+| Total | \$9,000 | \$`{python} money(total)` |
+
+She can lend you \$`{python} money(total)`. The payments add up to \$9,000, but that sum mixes amounts at three different dates and has no meaning.
+
+## A check
+
+The loan is fair if she ends up with the same amount either way. Left in her account for three years, the \$`{python} money(total)` would grow to \$`{python} money(fv(total, r, 3))`. If she lends it and deposits each payment as it arrives, she has
+$$
+2000 \times 1.06^2 + 3000 \times 1.06 + 4000
+$$
+after three years, which is \$`{python} money(fv(2000, r, 2) + fv(3000, r, 1) + 4000)`, the same amount.

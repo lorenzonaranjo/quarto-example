@@ -1,0 +1,63 @@
+---
+title: "Perpetuities and Annuities"
+---
+
+{{< include ../_macros.qmd >}}
+
+```{python}
+#| include: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+from finance import annuity_payment, annuity_pv, money
+
+loan, rate, months = 20000, 0.005, 60
+payment = annuity_payment(loan, rate, months)
+```
+
+Many cash flow streams pay the same amount at regular dates: the coupons of a bond, the rent on a lease, the payments on a loan. For these streams the sum of present values has a short formula.
+
+## Perpetuities
+
+A perpetuity pays the same amount $C$ every year forever, with the first payment one year from today. Its present value is
+$$
+\PV = \frac{C}{r} .
+$$
+
+The reason is simple. A deposit of $C / r$ earns interest of $r \times C / r = C$ every year. Withdrawing the interest each year leaves the deposit intact, so the same deposit pays $C$ forever. A scholarship that pays \$10,000 per year forever, funded at an interest rate of 4%, therefore needs a gift of \$`{python} money(10000 / 0.04)`.
+
+## Annuities
+
+An annuity pays the same amount $C$ for $N$ periods and then stops, with the first payment one period from today. Its present value is
+$$
+\PV = \frac{C}{r} \left( 1 - \frac{1}{(1 + r)^N} \right) .
+$$
+
+The formula is a perpetuity minus a second perpetuity that starts $N$ periods later. The first is worth $C / r$ today. The second is worth $C / r$ at date $N$, which is $C / r$ divided by $(1 + r)^N$ today. Their difference pays $C$ for the first $N$ periods and nothing afterwards.
+
+## The payment on a loan
+
+A loan is an annuity seen from the lender's side: the amount lent is the present value of the payments. Solving the annuity formula for $C$ gives the payment that repays a loan of $P$,
+$$
+C = \frac{r P}{1 - (1 + r)^{-N}} .
+$$
+
+Consider a car loan of \$20,000, repaid in 60 monthly payments at an interest rate of 0.5% per month. The payment is \$`{python} money(payment)` per month. The 60 payments add up to \$`{python} money(months * payment)`, of which \$`{python} money(months * payment - loan)` is interest. @fig-balance shows what is still owed after each payment.
+
+```{python}
+#| echo: false
+#| label: fig-balance
+#| fig-cap: "Amount still owed on a loan of $20,000 repaid in 60 monthly payments at 0.5% per month."
+#| fig-alt: "A curve that starts at 20,000 and falls to zero after 60 months, slowly at first and faster toward the end."
+
+balance = [loan]
+for month in range(months):
+    balance.append(balance[-1] * (1 + rate) - payment)
+
+plt.plot(range(months + 1), balance)
+plt.xlabel("Months")
+plt.ylabel("Amount owed")
+plt.show()
+```
+
+The amount owed falls slowly at first, because most of each early payment is interest. As the amount owed shrinks, so does the interest, and more of each payment repays the loan.
