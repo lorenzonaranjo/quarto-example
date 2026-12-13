@@ -1,0 +1,1 @@
+Sitemap: https://lorenzonaranjo.github.io/quarto-example/sitemap.xml
