@@ -1,59 +1,5 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Finance 101",
-    "section": "",
-    "text": "These are notes for a first course in finance. They start with the idea the rest of the course is built on: a dollar today is worth more than a dollar in the future.\nThe notes have three chapters.\n\nThe Time Value of Money moves one cash flow forward and backward in time.\nDiscounting Cash Flows values several cash flows that arrive at different dates.\nPerpetuities and Annuities gives formulas for equal payments, and uses them to find the payment on a loan.\n\nThere is one problem set and one set of slides.\nThe site is an example. Every page is a text file, built with Quarto, and the files are in a public repository. The essays in My AI Experience describe how it is made.",
-    "crumbs": [
-      "Home"
-    ]
-  },
-  {
-    "objectID": "notes/cash-flows.html",
-    "href": "notes/cash-flows.html",
-    "title": "Discounting Cash Flows",
-    "section": "",
-    "text": "Most decisions in finance involve several cash flows that arrive at different dates. One rule governs them: amounts can be added only when they are at the same date. To value a stream of cash flows, each one is first moved to today, and the results are then added.",
-    "crumbs": [
-      "Notes",
-      "Discounting Cash Flows"
-    ]
-  },
-  {
-    "objectID": "notes/cash-flows.html#the-present-value-of-a-stream",
-    "href": "notes/cash-flows.html#the-present-value-of-a-stream",
-    "title": "Discounting Cash Flows",
-    "section": "The present value of a stream",
-    "text": "The present value of a stream\nConsider cash flows \\(C_1, C_2, \\ldots, C_N\\), where \\(C_n\\) arrives \\(n\\) years from today. The present value of the stream is the sum of the present values of its cash flows, \\[\n\\mathit{PV}= \\frac{C_1}{1 + r} + \\frac{C_2}{(1 + r)^2} + \\cdots + \\frac{C_N}{(1 + r)^N} .\n\\]",
-    "crumbs": [
-      "Notes",
-      "Discounting Cash Flows"
-    ]
-  },
-  {
-    "objectID": "notes/cash-flows.html#an-example",
-    "href": "notes/cash-flows.html#an-example",
-    "title": "Discounting Cash Flows",
-    "section": "An example",
-    "text": "An example\nA relative offers to lend you money at the rate her savings account pays, 6% per year. You can repay $2,000 in one year, $3,000 in two years and $4,000 in three years. The most she can lend you is the present value of these payments, computed in the table below.\n\n\n\nYear\nPayment\nPresent value\n\n\n\n\n1\n$2,000\n$1,886.79\n\n\n2\n$3,000\n$2,669.99\n\n\n3\n$4,000\n$3,358.48\n\n\nTotal\n$9,000\n$7,915.26\n\n\n\nShe can lend you $7,915.26. The payments add up to $9,000, but that sum mixes amounts at three different dates and has no meaning.",
-    "crumbs": [
-      "Notes",
-      "Discounting Cash Flows"
-    ]
-  },
-  {
-    "objectID": "notes/cash-flows.html#a-check",
-    "href": "notes/cash-flows.html#a-check",
-    "title": "Discounting Cash Flows",
-    "section": "A check",
-    "text": "A check\nThe loan is fair if she ends up with the same amount either way. Left in her account for three years, the $7,915.26 would grow to $9,427.20. If she lends it and deposits each payment as it arrives, she has \\[\n2000 \\times 1.06^2 + 3000 \\times 1.06 + 4000\n\\] after three years, which is $9,427.20, the same amount.",
-    "crumbs": [
-      "Notes",
-      "Discounting Cash Flows"
-    ]
-  },
-  {
     "objectID": "problems/problem-set-1.html",
     "href": "problems/problem-set-1.html",
     "title": "Problem Set 1",
@@ -84,6 +30,137 @@
     "crumbs": [
       "Problems",
       "Problem Set 1"
+    ]
+  },
+  {
+    "objectID": "chapters/annuities.html",
+    "href": "chapters/annuities.html",
+    "title": "Perpetuities and Annuities",
+    "section": "",
+    "text": "Many cash flow streams pay the same amount at regular dates: the coupons of a bond, the rent on a lease, the payments on a loan. For these streams the sum of present values has a short formula.",
+    "crumbs": [
+      "Chapters",
+      "Perpetuities and Annuities"
+    ]
+  },
+  {
+    "objectID": "chapters/annuities.html#perpetuities",
+    "href": "chapters/annuities.html#perpetuities",
+    "title": "Perpetuities and Annuities",
+    "section": "Perpetuities",
+    "text": "Perpetuities\nA perpetuity pays the same amount \\(C\\) every year forever, with the first payment one year from today. Its present value is \\[\n\\mathit{PV}= \\frac{C}{r} .\n\\]\nThe reason is simple. A deposit of \\(C / r\\) earns interest of \\(r \\times C / r = C\\) every year. Withdrawing the interest each year leaves the deposit intact, so the same deposit pays \\(C\\) forever. A scholarship that pays $10,000 per year forever, funded at an interest rate of 4%, therefore needs a gift of $250,000.00.",
+    "crumbs": [
+      "Chapters",
+      "Perpetuities and Annuities"
+    ]
+  },
+  {
+    "objectID": "chapters/annuities.html#annuities",
+    "href": "chapters/annuities.html#annuities",
+    "title": "Perpetuities and Annuities",
+    "section": "Annuities",
+    "text": "Annuities\nAn annuity pays the same amount \\(C\\) for \\(N\\) periods and then stops, with the first payment one period from today. Its present value is \\[\n\\mathit{PV}= \\frac{C}{r} \\left( 1 - \\frac{1}{(1 + r)^N} \\right) .\n\\]\nThe formula is a perpetuity minus a second perpetuity that starts \\(N\\) periods later. The first is worth \\(C / r\\) today. The second is worth \\(C / r\\) at date \\(N\\), which is \\(C / r\\) divided by \\((1 + r)^N\\) today. Their difference pays \\(C\\) for the first \\(N\\) periods and nothing afterwards.",
+    "crumbs": [
+      "Chapters",
+      "Perpetuities and Annuities"
+    ]
+  },
+  {
+    "objectID": "chapters/annuities.html#the-payment-on-a-loan",
+    "href": "chapters/annuities.html#the-payment-on-a-loan",
+    "title": "Perpetuities and Annuities",
+    "section": "The payment on a loan",
+    "text": "The payment on a loan\nA loan is an annuity seen from the lender’s side: the amount lent is the present value of the payments. Solving the annuity formula for \\(C\\) gives the payment that repays a loan of \\(P\\), \\[\nC = \\frac{r P}{1 - (1 + r)^{-N}} .\n\\]\nConsider a car loan of $20,000, repaid in 60 monthly payments at an interest rate of 0.5% per month. The payment is $386.66 per month. The 60 payments add up to $23,199.36, of which $3,199.36 is interest. Figure 1 shows what is still owed after each payment.\n\n\n\n\n\n\n\n\nFigure 1: Amount still owed on a loan of $20,000 repaid in 60 monthly payments at 0.5% per month.\n\n\n\n\n\nThe amount owed falls slowly at first, because most of each early payment is interest. As the amount owed shrinks, so does the interest, and more of each payment repays the loan.",
+    "crumbs": [
+      "Chapters",
+      "Perpetuities and Annuities"
+    ]
+  },
+  {
+    "objectID": "chapters/time-value.html",
+    "href": "chapters/time-value.html",
+    "title": "The Time Value of Money",
+    "section": "",
+    "text": "A dollar today is worth more than a dollar in a year, because a dollar today can be deposited in a bank and earn interest. Amounts of money at different dates are therefore not comparable as they stand. This chapter shows how to move an amount forward in time, which is called compounding, and backward in time, which is called discounting.",
+    "crumbs": [
+      "Chapters",
+      "The Time Value of Money"
+    ]
+  },
+  {
+    "objectID": "chapters/time-value.html#compounding",
+    "href": "chapters/time-value.html#compounding",
+    "title": "The Time Value of Money",
+    "section": "Compounding",
+    "text": "Compounding\nA deposit of \\(C\\) that earns an interest rate \\(r\\) per year is worth \\(C (1 + r)\\) after one year. If the money stays in the account, the interest earns interest as well. After \\(N\\) years the deposit is worth its future value, \\[\n\\mathit{FV}= C (1 + r)^N .\n\\]\nA deposit of $100 that earns 5% per year is worth $265.33 after 20 years. The deposit is $100 of that amount. Interest on the deposit alone, $5 per year for 20 years, is another $100. The remaining $65.33 is interest earned on interest. Figure 1 shows how this last part grows with time.\n\n\n\n\n\n\n\n\nFigure 1: Value of a deposit of $100 that earns 5% per year, with and without interest on interest.",
+    "crumbs": [
+      "Chapters",
+      "The Time Value of Money"
+    ]
+  },
+  {
+    "objectID": "chapters/time-value.html#discounting",
+    "href": "chapters/time-value.html#discounting",
+    "title": "The Time Value of Money",
+    "section": "Discounting",
+    "text": "Discounting\nDiscounting answers the opposite question: what an amount to be received in the future is worth today. The present value of an amount \\(C\\) received in \\(N\\) years is the deposit that would grow to \\(C\\) by then, \\[\n\\mathit{PV}= \\frac{C}{(1 + r)^N} .\n\\]\nSuppose you will receive $1,000 in three years and the interest rate is 10% per year. The present value is $751.31. The check is to compound it: a deposit of $751.31 at 10% grows to $1,000.00 in three years.\nThe present value is smaller when the amount is further away or the interest rate is higher. In both cases a smaller deposit today is enough to reach the same amount.",
+    "crumbs": [
+      "Chapters",
+      "The Time Value of Money"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Finance 101",
+    "section": "",
+    "text": "These are notes for a first course in finance. They start with the idea the rest of the course is built on: a dollar today is worth more than a dollar in the future.\nThe notes have three chapters.\n\nThe Time Value of Money moves one cash flow forward and backward in time.\nDiscounting Cash Flows values several cash flows that arrive at different dates.\nPerpetuities and Annuities gives formulas for equal payments, and uses them to find the payment on a loan.\n\nThere is one problem set and one set of slides.\nThe site is an example. Every page is a text file, built with Quarto, and the files are in a public repository. The essays in My AI Experience describe how it is made.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "chapters/cash-flows.html",
+    "href": "chapters/cash-flows.html",
+    "title": "Discounting Cash Flows",
+    "section": "",
+    "text": "Most decisions in finance involve several cash flows that arrive at different dates. One rule governs them: amounts can be added only when they are at the same date. To value a stream of cash flows, each one is first moved to today, and the results are then added.",
+    "crumbs": [
+      "Chapters",
+      "Discounting Cash Flows"
+    ]
+  },
+  {
+    "objectID": "chapters/cash-flows.html#the-present-value-of-a-stream",
+    "href": "chapters/cash-flows.html#the-present-value-of-a-stream",
+    "title": "Discounting Cash Flows",
+    "section": "The present value of a stream",
+    "text": "The present value of a stream\nConsider cash flows \\(C_1, C_2, \\ldots, C_N\\), where \\(C_n\\) arrives \\(n\\) years from today. The present value of the stream is the sum of the present values of its cash flows, \\[\n\\mathit{PV}= \\frac{C_1}{1 + r} + \\frac{C_2}{(1 + r)^2} + \\cdots + \\frac{C_N}{(1 + r)^N} .\n\\]",
+    "crumbs": [
+      "Chapters",
+      "Discounting Cash Flows"
+    ]
+  },
+  {
+    "objectID": "chapters/cash-flows.html#an-example",
+    "href": "chapters/cash-flows.html#an-example",
+    "title": "Discounting Cash Flows",
+    "section": "An example",
+    "text": "An example\nA relative offers to lend you money at the rate her savings account pays, 6% per year. You can repay $2,000 in one year, $3,000 in two years and $4,000 in three years. The most she can lend you is the present value of these payments, computed in the table below.\n\n\n\nYear\nPayment\nPresent value\n\n\n\n\n1\n$2,000\n$1,886.79\n\n\n2\n$3,000\n$2,669.99\n\n\n3\n$4,000\n$3,358.48\n\n\nTotal\n$9,000\n$7,915.26\n\n\n\nShe can lend you $7,915.26. The payments add up to $9,000, but that sum mixes amounts at three different dates and has no meaning.",
+    "crumbs": [
+      "Chapters",
+      "Discounting Cash Flows"
+    ]
+  },
+  {
+    "objectID": "chapters/cash-flows.html#a-check",
+    "href": "chapters/cash-flows.html#a-check",
+    "title": "Discounting Cash Flows",
+    "section": "A check",
+    "text": "A check\nThe loan is fair if she ends up with the same amount either way. Left in her account for three years, the $7,915.26 would grow to $9,427.20. If she lends it and deposits each payment as it arrives, she has \\[\n2000 \\times 1.06^2 + 3000 \\times 1.06 + 4000\n\\] after three years, which is $9,427.20, the same amount.",
+    "crumbs": [
+      "Chapters",
+      "Discounting Cash Flows"
     ]
   },
   {
@@ -128,83 +205,6 @@
     "crumbs": [
       "Slides",
       "The Time Value of Money"
-    ]
-  },
-  {
-    "objectID": "notes/time-value.html",
-    "href": "notes/time-value.html",
-    "title": "The Time Value of Money",
-    "section": "",
-    "text": "A dollar today is worth more than a dollar in a year, because a dollar today can be deposited in a bank and earn interest. Amounts of money at different dates are therefore not comparable as they stand. This chapter shows how to move an amount forward in time, which is called compounding, and backward in time, which is called discounting.",
-    "crumbs": [
-      "Notes",
-      "The Time Value of Money"
-    ]
-  },
-  {
-    "objectID": "notes/time-value.html#compounding",
-    "href": "notes/time-value.html#compounding",
-    "title": "The Time Value of Money",
-    "section": "Compounding",
-    "text": "Compounding\nA deposit of \\(C\\) that earns an interest rate \\(r\\) per year is worth \\(C (1 + r)\\) after one year. If the money stays in the account, the interest earns interest as well. After \\(N\\) years the deposit is worth its future value, \\[\n\\mathit{FV}= C (1 + r)^N .\n\\]\nA deposit of $100 that earns 5% per year is worth $265.33 after 20 years. The deposit is $100 of that amount. Interest on the deposit alone, $5 per year for 20 years, is another $100. The remaining $65.33 is interest earned on interest. Figure 1 shows how this last part grows with time.\n\n\n\n\n\n\n\n\nFigure 1: Value of a deposit of $100 that earns 5% per year, with and without interest on interest.",
-    "crumbs": [
-      "Notes",
-      "The Time Value of Money"
-    ]
-  },
-  {
-    "objectID": "notes/time-value.html#discounting",
-    "href": "notes/time-value.html#discounting",
-    "title": "The Time Value of Money",
-    "section": "Discounting",
-    "text": "Discounting\nDiscounting answers the opposite question: what an amount to be received in the future is worth today. The present value of an amount \\(C\\) received in \\(N\\) years is the deposit that would grow to \\(C\\) by then, \\[\n\\mathit{PV}= \\frac{C}{(1 + r)^N} .\n\\]\nSuppose you will receive $1,000 in three years and the interest rate is 10% per year. The present value is $751.31. The check is to compound it: a deposit of $751.31 at 10% grows to $1,000.00 in three years.\nThe present value is smaller when the amount is further away or the interest rate is higher. In both cases a smaller deposit today is enough to reach the same amount.",
-    "crumbs": [
-      "Notes",
-      "The Time Value of Money"
-    ]
-  },
-  {
-    "objectID": "notes/annuities.html",
-    "href": "notes/annuities.html",
-    "title": "Perpetuities and Annuities",
-    "section": "",
-    "text": "Many cash flow streams pay the same amount at regular dates: the coupons of a bond, the rent on a lease, the payments on a loan. For these streams the sum of present values has a short formula.",
-    "crumbs": [
-      "Notes",
-      "Perpetuities and Annuities"
-    ]
-  },
-  {
-    "objectID": "notes/annuities.html#perpetuities",
-    "href": "notes/annuities.html#perpetuities",
-    "title": "Perpetuities and Annuities",
-    "section": "Perpetuities",
-    "text": "Perpetuities\nA perpetuity pays the same amount \\(C\\) every year forever, with the first payment one year from today. Its present value is \\[\n\\mathit{PV}= \\frac{C}{r} .\n\\]\nThe reason is simple. A deposit of \\(C / r\\) earns interest of \\(r \\times C / r = C\\) every year. Withdrawing the interest each year leaves the deposit intact, so the same deposit pays \\(C\\) forever. A scholarship that pays $10,000 per year forever, funded at an interest rate of 4%, therefore needs a gift of $250,000.00.",
-    "crumbs": [
-      "Notes",
-      "Perpetuities and Annuities"
-    ]
-  },
-  {
-    "objectID": "notes/annuities.html#annuities",
-    "href": "notes/annuities.html#annuities",
-    "title": "Perpetuities and Annuities",
-    "section": "Annuities",
-    "text": "Annuities\nAn annuity pays the same amount \\(C\\) for \\(N\\) periods and then stops, with the first payment one period from today. Its present value is \\[\n\\mathit{PV}= \\frac{C}{r} \\left( 1 - \\frac{1}{(1 + r)^N} \\right) .\n\\]\nThe formula is a perpetuity minus a second perpetuity that starts \\(N\\) periods later. The first is worth \\(C / r\\) today. The second is worth \\(C / r\\) at date \\(N\\), which is \\(C / r\\) divided by \\((1 + r)^N\\) today. Their difference pays \\(C\\) for the first \\(N\\) periods and nothing afterwards.",
-    "crumbs": [
-      "Notes",
-      "Perpetuities and Annuities"
-    ]
-  },
-  {
-    "objectID": "notes/annuities.html#the-payment-on-a-loan",
-    "href": "notes/annuities.html#the-payment-on-a-loan",
-    "title": "Perpetuities and Annuities",
-    "section": "The payment on a loan",
-    "text": "The payment on a loan\nA loan is an annuity seen from the lender’s side: the amount lent is the present value of the payments. Solving the annuity formula for \\(C\\) gives the payment that repays a loan of \\(P\\), \\[\nC = \\frac{r P}{1 - (1 + r)^{-N}} .\n\\]\nConsider a car loan of $20,000, repaid in 60 monthly payments at an interest rate of 0.5% per month. The payment is $386.66 per month. The 60 payments add up to $23,199.36, of which $3,199.36 is interest. Figure 1 shows what is still owed after each payment.\n\n\n\n\n\n\n\n\nFigure 1: Amount still owed on a loan of $20,000 repaid in 60 monthly payments at 0.5% per month.\n\n\n\n\n\nThe amount owed falls slowly at first, because most of each early payment is interest. As the amount owed shrinks, so does the interest, and more of each payment repays the loan.",
-    "crumbs": [
-      "Notes",
-      "Perpetuities and Annuities"
     ]
   }
 ]

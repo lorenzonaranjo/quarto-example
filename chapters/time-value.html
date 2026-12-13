@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Perpetuities and Annuities – Finance 101</title>
+<title>The Time Value of Money – Finance 101</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -116,7 +116,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/time-value.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/annuities.html">Perpetuities and Annuities</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/time-value.html">Chapters</a></li><li class="breadcrumb-item"><a href="../chapters/time-value.html">The Time Value of Money</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -150,24 +150,24 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Notes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Chapters</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../notes/time-value.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/time-value.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">The Time Value of Money</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../notes/cash-flows.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/cash-flows.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Discounting Cash Flows</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../notes/annuities.html" class="sidebar-item-text sidebar-link active">
+  <a href="../chapters/annuities.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Perpetuities and Annuities</span></a>
   </div>
 </li>
@@ -208,13 +208,13 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="annuities.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></div>
+    <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="time-value.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/time-value.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/annuities.html">Perpetuities and Annuities</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/time-value.html">Chapters</a></li><li class="breadcrumb-item"><a href="../chapters/time-value.html">The Time Value of Money</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Perpetuities and Annuities</h1>
+<h1 class="title">The Time Value of Money</h1>
 </div>
 
 
@@ -231,42 +231,35 @@ window.Quarto = {
 </header>
 
 
-<p>Many cash flow streams pay the same amount at regular dates: the coupons of a bond, the rent on a lease, the payments on a loan. For these streams the sum of present values has a short formula.</p>
-<section id="perpetuities" class="level2">
-<h2 class="anchored" data-anchor-id="perpetuities">Perpetuities</h2>
-<p>A perpetuity pays the same amount <span class="math inline">\(C\)</span> every year forever, with the first payment one year from today. Its present value is <span class="math display">\[
-\mathit{PV}= \frac{C}{r} .
+<p>A dollar today is worth more than a dollar in a year, because a dollar today can be deposited in a bank and earn interest. Amounts of money at different dates are therefore not comparable as they stand. This chapter shows how to move an amount forward in time, which is called compounding, and backward in time, which is called discounting.</p>
+<section id="compounding" class="level2">
+<h2 class="anchored" data-anchor-id="compounding">Compounding</h2>
+<p>A deposit of <span class="math inline">\(C\)</span> that earns an interest rate <span class="math inline">\(r\)</span> per year is worth <span class="math inline">\(C (1 + r)\)</span> after one year. If the money stays in the account, the interest earns interest as well. After <span class="math inline">\(N\)</span> years the deposit is worth its future value, <span class="math display">\[
+\mathit{FV}= C (1 + r)^N .
 \]</span></p>
-<p>The reason is simple. A deposit of <span class="math inline">\(C / r\)</span> earns interest of <span class="math inline">\(r \times C / r = C\)</span> every year. Withdrawing the interest each year leaves the deposit intact, so the same deposit pays <span class="math inline">\(C\)</span> forever. A scholarship that pays $10,000 per year forever, funded at an interest rate of 4%, therefore needs a gift of $250,000.00.</p>
-</section>
-<section id="annuities" class="level2">
-<h2 class="anchored" data-anchor-id="annuities">Annuities</h2>
-<p>An annuity pays the same amount <span class="math inline">\(C\)</span> for <span class="math inline">\(N\)</span> periods and then stops, with the first payment one period from today. Its present value is <span class="math display">\[
-\mathit{PV}= \frac{C}{r} \left( 1 - \frac{1}{(1 + r)^N} \right) .
-\]</span></p>
-<p>The formula is a perpetuity minus a second perpetuity that starts <span class="math inline">\(N\)</span> periods later. The first is worth <span class="math inline">\(C / r\)</span> today. The second is worth <span class="math inline">\(C / r\)</span> at date <span class="math inline">\(N\)</span>, which is <span class="math inline">\(C / r\)</span> divided by <span class="math inline">\((1 + r)^N\)</span> today. Their difference pays <span class="math inline">\(C\)</span> for the first <span class="math inline">\(N\)</span> periods and nothing afterwards.</p>
-</section>
-<section id="the-payment-on-a-loan" class="level2">
-<h2 class="anchored" data-anchor-id="the-payment-on-a-loan">The payment on a loan</h2>
-<p>A loan is an annuity seen from the lender’s side: the amount lent is the present value of the payments. Solving the annuity formula for <span class="math inline">\(C\)</span> gives the payment that repays a loan of <span class="math inline">\(P\)</span>, <span class="math display">\[
-C = \frac{r P}{1 - (1 + r)^{-N}} .
-\]</span></p>
-<p>Consider a car loan of $20,000, repaid in 60 monthly payments at an interest rate of 0.5% per month. The payment is $386.66 per month. The 60 payments add up to $23,199.36, of which $3,199.36 is interest. <a href="#fig-balance" class="quarto-xref">Figure&nbsp;1</a> shows what is still owed after each payment.</p>
-<div id="cell-fig-balance" class="cell" data-execution_count="2">
+<p>A deposit of $100 that earns 5% per year is worth $265.33 after 20 years. The deposit is $100 of that amount. Interest on the deposit alone, $5 per year for 20 years, is another $100. The remaining $65.33 is interest earned on interest. <a href="#fig-growth" class="quarto-xref">Figure&nbsp;1</a> shows how this last part grows with time.</p>
+<div id="cell-fig-growth" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
-<div id="fig-balance" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A curve that starts at 20,000 and falls to zero after 60 months, slowly at first and faster toward the end.">
+<div id="fig-growth" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two lines that start at 100. The line with interest on interest curves upward and reaches about 265 after 20 years. The line without it is straight and reaches 200.">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-balance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="annuities_files/figure-html/fig-balance-output-1.png" alt="A curve that starts at 20,000 and falls to zero after 60 months, slowly at first and faster toward the end." width="611" height="431" class="figure-img">
+<div aria-describedby="fig-growth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="time-value_files/figure-html/fig-growth-output-1.png" alt="Two lines that start at 100. The line with interest on interest curves upward and reaches about 265 after 20 years. The line without it is straight and reaches 200." width="594" height="430" class="figure-img">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-balance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Amount still owed on a loan of $20,000 repaid in 60 monthly payments at 0.5% per month.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-growth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Value of a deposit of $100 that earns 5% per year, with and without interest on interest.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The amount owed falls slowly at first, because most of each early payment is interest. As the amount owed shrinks, so does the interest, and more of each payment repays the loan.</p>
+</section>
+<section id="discounting" class="level2">
+<h2 class="anchored" data-anchor-id="discounting">Discounting</h2>
+<p>Discounting answers the opposite question: what an amount to be received in the future is worth today. The present value of an amount <span class="math inline">\(C\)</span> received in <span class="math inline">\(N\)</span> years is the deposit that would grow to <span class="math inline">\(C\)</span> by then, <span class="math display">\[
+\mathit{PV}= \frac{C}{(1 + r)^N} .
+\]</span></p>
+<p>Suppose you will receive $1,000 in three years and the interest rate is 10% per year. The present value is $751.31. The check is to compound it: a deposit of $751.31 at 10% grows to $1,000.00 in three years.</p>
+<p>The present value is smaller when the amount is further away or the interest rate is higher. In both cases a smaller deposit today is enough to reach the same amount.</p>
 
 
 </section>

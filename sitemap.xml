@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://lorenzonaranjo.github.io/quarto-example/index.html</loc>
-    <lastmod>2026-12-13T18:07:23.789Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lorenzonaranjo.github.io/quarto-example/notes/cash-flows.html</loc>
+    <loc>https://lorenzonaranjo.github.io/quarto-example/problems/problem-set-1.html</loc>
     <lastmod>2026-12-13T18:07:23.790Z</lastmod>
   </url>
   <url>
-    <loc>https://lorenzonaranjo.github.io/quarto-example/problems/problem-set-1.html</loc>
+    <loc>https://lorenzonaranjo.github.io/quarto-example/chapters/annuities.html</loc>
+    <lastmod>2026-12-13T18:07:23.789Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lorenzonaranjo.github.io/quarto-example/chapters/time-value.html</loc>
+    <lastmod>2026-12-13T18:07:23.790Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lorenzonaranjo.github.io/quarto-example/index.html</loc>
+    <lastmod>2026-12-13T18:09:16.697Z</lastmod>
+  </url>
+  <url>
+    <loc>https://lorenzonaranjo.github.io/quarto-example/chapters/cash-flows.html</loc>
     <lastmod>2026-12-13T18:07:23.790Z</lastmod>
   </url>
   <url>
     <loc>https://lorenzonaranjo.github.io/quarto-example/slides/time-value.html</loc>
     <lastmod>2026-12-13T18:07:23.790Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lorenzonaranjo.github.io/quarto-example/notes/time-value.html</loc>
-    <lastmod>2026-12-13T18:07:23.790Z</lastmod>
-  </url>
-  <url>
-    <loc>https://lorenzonaranjo.github.io/quarto-example/notes/annuities.html</loc>
-    <lastmod>2026-12-13T18:07:23.789Z</lastmod>
   </url>
 </urlset>

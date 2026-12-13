@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>The Time Value of Money – Finance 101</title>
+<title>Discounting Cash Flows – Finance 101</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -116,7 +116,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/time-value.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/time-value.html">The Time Value of Money</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/time-value.html">Chapters</a></li><li class="breadcrumb-item"><a href="../chapters/cash-flows.html">Discounting Cash Flows</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -150,24 +150,24 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Notes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Chapters</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../notes/time-value.html" class="sidebar-item-text sidebar-link active">
+  <a href="../chapters/time-value.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">The Time Value of Money</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../notes/cash-flows.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/cash-flows.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Discounting Cash Flows</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../notes/annuities.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/annuities.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Perpetuities and Annuities</span></a>
   </div>
 </li>
@@ -208,13 +208,13 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="time-value.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></div>
+    <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="cash-flows.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notes/time-value.html">Notes</a></li><li class="breadcrumb-item"><a href="../notes/time-value.html">The Time Value of Money</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/time-value.html">Chapters</a></li><li class="breadcrumb-item"><a href="../chapters/cash-flows.html">Discounting Cash Flows</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">The Time Value of Money</h1>
+<h1 class="title">Discounting Cash Flows</h1>
 </div>
 
 
@@ -231,35 +231,54 @@ window.Quarto = {
 </header>
 
 
-<p>A dollar today is worth more than a dollar in a year, because a dollar today can be deposited in a bank and earn interest. Amounts of money at different dates are therefore not comparable as they stand. This chapter shows how to move an amount forward in time, which is called compounding, and backward in time, which is called discounting.</p>
-<section id="compounding" class="level2">
-<h2 class="anchored" data-anchor-id="compounding">Compounding</h2>
-<p>A deposit of <span class="math inline">\(C\)</span> that earns an interest rate <span class="math inline">\(r\)</span> per year is worth <span class="math inline">\(C (1 + r)\)</span> after one year. If the money stays in the account, the interest earns interest as well. After <span class="math inline">\(N\)</span> years the deposit is worth its future value, <span class="math display">\[
-\mathit{FV}= C (1 + r)^N .
+<p>Most decisions in finance involve several cash flows that arrive at different dates. One rule governs them: amounts can be added only when they are at the same date. To value a stream of cash flows, each one is first moved to today, and the results are then added.</p>
+<section id="the-present-value-of-a-stream" class="level2">
+<h2 class="anchored" data-anchor-id="the-present-value-of-a-stream">The present value of a stream</h2>
+<p>Consider cash flows <span class="math inline">\(C_1, C_2, \ldots, C_N\)</span>, where <span class="math inline">\(C_n\)</span> arrives <span class="math inline">\(n\)</span> years from today. The present value of the stream is the sum of the present values of its cash flows, <span class="math display">\[
+\mathit{PV}= \frac{C_1}{1 + r} + \frac{C_2}{(1 + r)^2} + \cdots + \frac{C_N}{(1 + r)^N} .
 \]</span></p>
-<p>A deposit of $100 that earns 5% per year is worth $265.33 after 20 years. The deposit is $100 of that amount. Interest on the deposit alone, $5 per year for 20 years, is another $100. The remaining $65.33 is interest earned on interest. <a href="#fig-growth" class="quarto-xref">Figure&nbsp;1</a> shows how this last part grows with time.</p>
-<div id="cell-fig-growth" class="cell" data-execution_count="2">
-<div class="cell-output cell-output-display">
-<div id="fig-growth" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two lines that start at 100. The line with interest on interest curves upward and reaches about 265 after 20 years. The line without it is straight and reaches 200.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-growth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="time-value_files/figure-html/fig-growth-output-1.png" alt="Two lines that start at 100. The line with interest on interest curves upward and reaches about 265 after 20 years. The line without it is straight and reaches 200." width="594" height="430" class="figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-growth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Value of a deposit of $100 that earns 5% per year, with and without interest on interest.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
 </section>
-<section id="discounting" class="level2">
-<h2 class="anchored" data-anchor-id="discounting">Discounting</h2>
-<p>Discounting answers the opposite question: what an amount to be received in the future is worth today. The present value of an amount <span class="math inline">\(C\)</span> received in <span class="math inline">\(N\)</span> years is the deposit that would grow to <span class="math inline">\(C\)</span> by then, <span class="math display">\[
-\mathit{PV}= \frac{C}{(1 + r)^N} .
-\]</span></p>
-<p>Suppose you will receive $1,000 in three years and the interest rate is 10% per year. The present value is $751.31. The check is to compound it: a deposit of $751.31 at 10% grows to $1,000.00 in three years.</p>
-<p>The present value is smaller when the amount is further away or the interest rate is higher. In both cases a smaller deposit today is enough to reach the same amount.</p>
+<section id="an-example" class="level2">
+<h2 class="anchored" data-anchor-id="an-example">An example</h2>
+<p>A relative offers to lend you money at the rate her savings account pays, 6% per year. You can repay $2,000 in one year, $3,000 in two years and $4,000 in three years. The most she can lend you is the present value of these payments, computed in the table below.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Year</th>
+<th style="text-align: right;">Payment</th>
+<th style="text-align: right;">Present value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">$2,000</td>
+<td style="text-align: right;">$1,886.79</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">$3,000</td>
+<td style="text-align: right;">$2,669.99</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">$4,000</td>
+<td style="text-align: right;">$3,358.48</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Total</td>
+<td style="text-align: right;">$9,000</td>
+<td style="text-align: right;">$7,915.26</td>
+</tr>
+</tbody>
+</table>
+<p>She can lend you $7,915.26. The payments add up to $9,000, but that sum mixes amounts at three different dates and has no meaning.</p>
+</section>
+<section id="a-check" class="level2">
+<h2 class="anchored" data-anchor-id="a-check">A check</h2>
+<p>The loan is fair if she ends up with the same amount either way. Left in her account for three years, the $7,915.26 would grow to $9,427.20. If she lends it and deposits each payment as it arrives, she has <span class="math display">\[
+2000 \times 1.06^2 + 3000 \times 1.06 + 4000
+\]</span> after three years, which is $9,427.20, the same amount.</p>
 
 
 </section>
