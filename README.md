@@ -8,7 +8,7 @@ It is the example for the essays in [My AI Experience](https://www.lorenzonaranj
 
 - `_quarto.yml` holds the settings: the title, the menu on the side, and the two outputs of every page, a web page and a PDF.
 - `index.qmd` is the home page.
-- `notes/` has three chapters. Each is one text file with the text, the formulas and the Python code that computes its numbers and draws its figures.
+- `chapters/` has three chapters. Each is one text file with the text, the formulas and the Python code that computes its numbers and draws its figures.
 - `problems/` has a problem set. Its solutions are written in the same file and appear only in a separate build.
 - `slides/` has one set of slides, also a text file.
 - `_macros.qmd` and `finance.py` are shared by every page: the first defines the notation, the second the formulas.

@@ -8,11 +8,11 @@ website:
     contents:
       - href: index.qmd
         text: Home
-      - section: "Notes"
+      - section: "Chapters"
         contents:
-          - notes/time-value.qmd
-          - notes/cash-flows.qmd
-          - notes/annuities.qmd
+          - chapters/time-value.qmd
+          - chapters/cash-flows.qmd
+          - chapters/annuities.qmd
       - section: "Problems"
         contents:
           - problems/problem-set-1.qmd

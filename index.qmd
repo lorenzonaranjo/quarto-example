@@ -7,9 +7,9 @@ These are notes for a first course in finance. They start with the idea the rest
 
 The notes have three chapters.
 
-1. [The Time Value of Money](notes/time-value.qmd) moves one cash flow forward and backward in time.
-2. [Discounting Cash Flows](notes/cash-flows.qmd) values several cash flows that arrive at different dates.
-3. [Perpetuities and Annuities](notes/annuities.qmd) gives formulas for equal payments, and uses them to find the payment on a loan.
+1. [The Time Value of Money](chapters/time-value.qmd) moves one cash flow forward and backward in time.
+2. [Discounting Cash Flows](chapters/cash-flows.qmd) values several cash flows that arrive at different dates.
+3. [Perpetuities and Annuities](chapters/annuities.qmd) gives formulas for equal payments, and uses them to find the payment on a loan.
 
 There is one [problem set](problems/problem-set-1.qmd) and one set of [slides](slides/time-value.qmd).
 
