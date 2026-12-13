@@ -1,0 +1,26 @@
+---
+title: "Compound Interest"
+---
+
+A deposit of \$100 that earns 5% per year is worth $V_t = 100 \times 1.05^t$
+after $t$ years. @fig-growth shows its value over 20 years.
+
+```{python}
+#| echo: false
+#| label: fig-growth
+#| fig-cap: "Value of a deposit of $100 that earns 5% per year."
+#| fig-alt: "A curve that rises from 100 today to about 265 after 20 years."
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+years = np.arange(0, 21)
+value = 100 * 1.05 ** years
+
+plt.plot(years, value)
+plt.xlabel("Years")
+plt.ylabel("Value")
+plt.show()
+```
+
+After 20 years the deposit is worth \$`{python} f"{value[-1]:.2f}"`.
