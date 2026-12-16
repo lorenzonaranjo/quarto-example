@@ -41,4 +41,4 @@ The file is the title page, the copyright page and book pages 14 to 16, which ho
 
 ### Edmond Halley, "An Estimate of the Degrees of the Mortality of Mankind" (1693)
 
-The file is the whole article, pages 596 to 610 of the *Philosophical Transactions of the Royal Society of London*. It is in the public domain. The scan is the one at <https://archive.org/details/paper-doi-10_1098_rstl_1693_0007>, with the line of text stamped on its first page removed so that the file holds images only. The first page begins with the end of the preceding article.
+The file is the whole article, pages 596 to 610 of the *Philosophical Transactions of the Royal Society of London*. It is in the public domain. The scan is the one at <https://archive.org/details/paper-doi-10_1098_rstl_1693_0007>, with the line of text stamped on its first page removed so that the file holds images only. The page images were stored again without JBIG2 compression, which the PDF viewer on GitHub does not show. The first page begins with the end of the preceding article.
