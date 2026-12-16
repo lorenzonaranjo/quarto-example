@@ -27,6 +27,15 @@ pdftotext fisher.pdf - | grep -n -i 'capital value'
 
 In the Halley scan the long s of the period is read as an f, so a search for "ascertain" finds nothing and a search for "afcertain" does. A scan like this one has to be read from the image of the page.
 
+The script in this folder tells the two cases apart without reading the pages. It computes the share of the words in a file that are English words.
+
+```bash
+ocrmypdf papers/annuities/Halley-EstimateDegreesMortality-1693.pdf halley.pdf
+python papers/check-text-layer.py fisher.pdf halley.pdf
+```
+
+It reports the copy of Fisher as `ok` and the copy of Halley as `poorly read`.
+
 ## Sources and licences
 
 ### Dahlquist and Knight, *Principles of Finance*, second edition (OpenStax, 2026)
