@@ -11,6 +11,7 @@ It is the example for the essays in [My AI Experience](https://www.lorenzonaranj
 - `chapters/` has three chapters. Each is one text file with the text, the formulas and the Python code that computes its numbers and draws its figures.
 - `problems/` has a problem set. Its solutions are written in the same file and appear only in a separate build.
 - `slides/` has one set of slides, also a text file.
+- `papers/` has a few pages of three sources that may be copied freely, and `references.bib` has their entries. The file `papers/README.md` says where each comes from and how to check a sentence against it.
 - `_macros.qmd` and `finance.py` are shared by every page: the first defines the notation, the second the formulas.
 
 ## Building it
