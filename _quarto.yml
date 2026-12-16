@@ -21,6 +21,8 @@ website:
           - href: slides/time-value.qmd
             text: "The Time Value of Money"
 
+bibliography: references.bib
+
 format:
   html: default
   typst: default

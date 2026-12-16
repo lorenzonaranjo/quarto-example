@@ -35,6 +35,8 @@ $$
 
 The formula is a perpetuity minus a second perpetuity that starts $N$ periods later. The first is worth $C / r$ today. The second is worth $C / r$ at date $N$, which is $C / r$ divided by $(1 + r)^N$ today. Their difference pays $C$ for the first $N$ periods and nothing afterwards.
 
+The idea is old. @halley1693estimate [pp. 602--603] valued an annuity that is paid for as long as its buyer lives. He took the present value of each yearly payment, counted only the part that matches the chance that the buyer is still alive in that year, and added the results. By his table, such an annuity for a person aged 10 was worth 13.44 times its yearly payment.
+
 ## The payment on a loan
 
 A loan is an annuity seen from the lender's side: the amount lent is the present value of the payments. Solving the annuity formula for $C$ gives the payment that repays a loan of $P$,

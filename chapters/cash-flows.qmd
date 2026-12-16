@@ -17,6 +17,8 @@ total = sum(values.values())
 
 Most decisions in finance involve several cash flows that arrive at different dates. One rule governs them: amounts can be added only when they are at the same date. To value a stream of cash flows, each one is first moved to today, and the results are then added.
 
+This rule is also how an asset is valued. @fisher1930theory [pp. 14--15] writes that the value of capital must be computed from the value of its estimated future net income, and not the other way around. His example is land: its value depends on the expected value of its crops.
+
 ## The present value of a stream
 
 Consider cash flows $C_1, C_2, \ldots, C_N$, where $C_n$ arrives $n$ years from today. The present value of the stream is the sum of the present values of its cash flows,

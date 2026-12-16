@@ -16,7 +16,7 @@ A dollar today is worth more than a dollar in a year, because a dollar today can
 
 ## Compounding
 
-A deposit of $C$ that earns an interest rate $r$ per year is worth $C (1 + r)$ after one year. If the money stays in the account, the interest earns interest as well. After $N$ years the deposit is worth its future value,
+A deposit of $C$ that earns an interest rate $r$ per year is worth $C (1 + r)$ after one year. If the money stays in the account, the interest earns interest as well. This is compound interest: in the words of @dahlquist2026principles [p. 190], "interest that is earned on interest". After $N$ years the deposit is worth its future value,
 $$
 \FV = C (1 + r)^N .
 $$
