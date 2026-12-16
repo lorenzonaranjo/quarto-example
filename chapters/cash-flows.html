@@ -26,7 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -232,6 +251,7 @@ window.Quarto = {
 
 
 <p>Most decisions in finance involve several cash flows that arrive at different dates. One rule governs them: amounts can be added only when they are at the same date. To value a stream of cash flows, each one is first moved to today, and the results are then added.</p>
+<p>This rule is also how an asset is valued. <span class="citation" data-cites="fisher1930theory">Fisher (<a href="#ref-fisher1930theory" role="doc-biblioref">1930, 14–15</a>)</span> writes that the value of capital must be computed from the value of its estimated future net income, and not the other way around. His example is land: its value depends on the expected value of its crops.</p>
 <section id="the-present-value-of-a-stream" class="level2">
 <h2 class="anchored" data-anchor-id="the-present-value-of-a-stream">The present value of a stream</h2>
 <p>Consider cash flows <span class="math inline">\(C_1, C_2, \ldots, C_N\)</span>, where <span class="math inline">\(C_n\)</span> arrives <span class="math inline">\(n\)</span> years from today. The present value of the stream is the sum of the present values of its cash flows, <span class="math display">\[
@@ -281,9 +301,14 @@ window.Quarto = {
 \]</span> after three years, which is $9,427.20, the same amount.</p>
 
 
+
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-fisher1930theory" class="csl-entry" role="listitem">
+Fisher, Irving. 1930. <em>The Theory of Interest, as Determined by Impatience to Spend Income and Opportunity to Invest It</em>. Macmillan.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

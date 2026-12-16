@@ -26,7 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -245,6 +264,7 @@ window.Quarto = {
 \mathit{PV}= \frac{C}{r} \left( 1 - \frac{1}{(1 + r)^N} \right) .
 \]</span></p>
 <p>The formula is a perpetuity minus a second perpetuity that starts <span class="math inline">\(N\)</span> periods later. The first is worth <span class="math inline">\(C / r\)</span> today. The second is worth <span class="math inline">\(C / r\)</span> at date <span class="math inline">\(N\)</span>, which is <span class="math inline">\(C / r\)</span> divided by <span class="math inline">\((1 + r)^N\)</span> today. Their difference pays <span class="math inline">\(C\)</span> for the first <span class="math inline">\(N\)</span> periods and nothing afterwards.</p>
+<p>The idea is old. <span class="citation" data-cites="halley1693estimate">Halley (<a href="#ref-halley1693estimate" role="doc-biblioref">1693, 602–3</a>)</span> valued an annuity that is paid for as long as its buyer lives. He took the present value of each yearly payment, counted only the part that matches the chance that the buyer is still alive in that year, and added the results. By his table, such an annuity for a person aged 10 was worth 13.44 times its yearly payment.</p>
 </section>
 <section id="the-payment-on-a-loan" class="level2">
 <h2 class="anchored" data-anchor-id="the-payment-on-a-loan">The payment on a loan</h2>
@@ -269,9 +289,14 @@ Figure&nbsp;1: Amount still owed on a loan of $20,000 repaid in 60 monthly payme
 <p>The amount owed falls slowly at first, because most of each early payment is interest. As the amount owed shrinks, so does the interest, and more of each payment repays the loan.</p>
 
 
+
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-halley1693estimate" class="csl-entry" role="listitem">
+Halley, Edmond. 1693. <span>“An Estimate of the Degrees of the Mortality of Mankind, Drawn from Curious Tables of the Births and Funerals at the City of <span>B</span>reslaw; with an Attempt to Ascertain the Price of Annuities Upon Lives.”</span> <em>Philosophical Transactions of the Royal Society of London</em>, 596–610. <a href="https://doi.org/10.1098/rstl.1693.0007">https://doi.org/10.1098/rstl.1693.0007</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

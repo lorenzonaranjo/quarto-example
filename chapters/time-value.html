@@ -26,7 +26,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -234,7 +253,7 @@ window.Quarto = {
 <p>A dollar today is worth more than a dollar in a year, because a dollar today can be deposited in a bank and earn interest. Amounts of money at different dates are therefore not comparable as they stand. This chapter shows how to move an amount forward in time, which is called compounding, and backward in time, which is called discounting.</p>
 <section id="compounding" class="level2">
 <h2 class="anchored" data-anchor-id="compounding">Compounding</h2>
-<p>A deposit of <span class="math inline">\(C\)</span> that earns an interest rate <span class="math inline">\(r\)</span> per year is worth <span class="math inline">\(C (1 + r)\)</span> after one year. If the money stays in the account, the interest earns interest as well. After <span class="math inline">\(N\)</span> years the deposit is worth its future value, <span class="math display">\[
+<p>A deposit of <span class="math inline">\(C\)</span> that earns an interest rate <span class="math inline">\(r\)</span> per year is worth <span class="math inline">\(C (1 + r)\)</span> after one year. If the money stays in the account, the interest earns interest as well. This is compound interest: in the words of <span class="citation" data-cites="dahlquist2026principles">Dahlquist and Knight (<a href="#ref-dahlquist2026principles" role="doc-biblioref">2026, 190</a>)</span>, “interest that is earned on interest”. After <span class="math inline">\(N\)</span> years the deposit is worth its future value, <span class="math display">\[
 \mathit{FV}= C (1 + r)^N .
 \]</span></p>
 <p>A deposit of $100 that earns 5% per year is worth $265.33 after 20 years. The deposit is $100 of that amount. Interest on the deposit alone, $5 per year for 20 years, is another $100. The remaining $65.33 is interest earned on interest. <a href="#fig-growth" class="quarto-xref">Figure&nbsp;1</a> shows how this last part grows with time.</p>
@@ -262,9 +281,14 @@ Figure&nbsp;1: Value of a deposit of $100 that earns 5% per year, with and witho
 <p>The present value is smaller when the amount is further away or the interest rate is higher. In both cases a smaller deposit today is enough to reach the same amount.</p>
 
 
+
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-dahlquist2026principles" class="csl-entry" role="listitem">
+Dahlquist, Julie, and Rainford Knight. 2026. <em>Principles of Finance</em>. 2nd ed. OpenStax. <a href="https://openstax.org/details/books/principles-finance-2e">https://openstax.org/details/books/principles-finance-2e</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
